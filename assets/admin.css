@@ -57,6 +57,11 @@
 	overflow-wrap: anywhere;
 }
 
+.swapline .swapline-site-inline {
+	display: none;
+	overflow-wrap: anywhere;
+}
+
 .swapline .num {
 	text-align: right;
 	white-space: nowrap;
@@ -239,6 +244,15 @@
 		display: table-cell;
 		width: auto;
 		padding: 8px 6px;
+	}
+
+	.swapline .swapline-tables th.swapline-site,
+	.swapline .swapline-tables td.swapline-site {
+		display: none;
+	}
+
+	.swapline .swapline-tables .swapline-site-inline {
+		display: block;
 	}
 
 	.swapline .swapline-tables tbody .check-column {

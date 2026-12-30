@@ -194,7 +194,7 @@ final class Page {
 										<td class="check-column"><span class="screen-reader-text"><?php esc_html_e( 'Select', 'swapline' ); ?></span></td>
 										<th scope="col"><?php esc_html_e( 'Table', 'swapline' ); ?></th>
 										<?php if ( $multisite ) : ?>
-											<th scope="col"><?php esc_html_e( 'Site', 'swapline' ); ?></th>
+											<th scope="col" class="swapline-site"><?php esc_html_e( 'Site', 'swapline' ); ?></th>
 										<?php endif; ?>
 										<th scope="col" class="num"><?php esc_html_e( 'Rows', 'swapline' ); ?></th>
 										<th scope="col" class="num"><?php esc_html_e( 'Size', 'swapline' ); ?></th>
@@ -206,9 +206,13 @@ final class Page {
 											<th scope="row" class="check-column">
 												<input type="checkbox" name="tables[]" value="<?php echo esc_attr( $table['name'] ); ?>" id="swapline-t-<?php echo esc_attr( md5( $table['name'] ) ); ?>">
 											</th>
-											<td><label for="swapline-t-<?php echo esc_attr( md5( $table['name'] ) ); ?>"><code><?php echo wp_kses( self::table_name( $table['name'] ), array( 'wbr' => array() ) ); ?></code></label></td>
+											<td><label for="swapline-t-<?php echo esc_attr( md5( $table['name'] ) ); ?>"><code><?php echo wp_kses( self::table_name( $table['name'] ), array( 'wbr' => array() ) ); ?></code></label>
+												<?php if ( $multisite ) : ?>
+													<span class="swapline-site-inline description"><?php echo esc_html( $sites[ $table['site'] ] ?? '' ); ?></span>
+												<?php endif; ?>
+											</td>
 											<?php if ( $multisite ) : ?>
-												<td><?php echo esc_html( $sites[ $table['site'] ] ?? '' ); ?></td>
+												<td class="swapline-site"><?php echo esc_html( $sites[ $table['site'] ] ?? '' ); ?></td>
 											<?php endif; ?>
 											<td class="num"><?php echo esc_html( number_format_i18n( $table['rows'] ) ); ?></td>
 											<td class="num"><?php echo esc_html( size_format( $table['size'], 1 ) ? size_format( $table['size'], 1 ) : '0 B' ); ?></td>
