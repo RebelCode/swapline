@@ -4,7 +4,7 @@ Tags: search replace, database, migration, serialized, multisite
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,17 @@ It uses the same engine as the admin screen, so it also replaces JSON-escaped va
 
 == Changelog ==
 
+= 0.4.2 =
+* Fixed: an import file that can't be read as SQL now says so.
+* Fixed: notices scroll into view when they appear off screen.
+* Fixed: the changed-cells note is worded for dry runs and states the dry run limit.
+* Fixed: import results use the singular for one table or row.
+* Loading a profile with many missing tables lists the first ten and a count of the rest.
+* History labels an empty replacement.
+* Fixed: on phones, backups, results and rejected statements stack into readable rows, and the table filter shows above the changed cells.
+* Fixed: long table names, file names and messages wrap inside narrow screens, including on multisite.
+* Fixed: diff markers stay clear of the changed text, and History and backup buttons stay on one line.
+
 = 0.4.1 =
 * The History tab's action buttons wrap onto extra lines instead of running past the edge of the table.
 * The WP-CLI run summary now reads "1 cell in 1 row changed (1 replacement)" for single counts.
@@ -130,6 +141,9 @@ It uses the same engine as the admin screen, so it also replaces JSON-escaped va
 * First release.
 
 == Upgrade Notice ==
+
+= 0.4.2 =
+Fixes display on phones and narrow screens, and gives clearer import and dry run messages.
 
 = 0.4.0 =
 Adds undo from History, several search and replace pairs per run, column limits, backup restore and resumable runs, with security hardening for sites that delegate Swapline to other roles.
