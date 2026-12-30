@@ -85,6 +85,10 @@
 	height: 16px;
 }
 
+.swapline #swapline-notice {
+	scroll-margin-top: 56px;
+}
+
 .swapline #swapline-notice p,
 .swapline .swapline-progress-text {
 	overflow-wrap: anywhere;

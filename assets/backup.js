@@ -70,6 +70,8 @@
 		$( 'p', box ).textContent = message;
 		if ( ! message ) {
 			box.classList.add( 'hidden' );
+		} else {
+			box.scrollIntoView( { block: 'nearest' } );
 		}
 	}
 

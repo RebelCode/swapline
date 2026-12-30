@@ -51,6 +51,8 @@
 		$( 'p', box ).textContent = message;
 		if ( ! message ) {
 			box.classList.add( 'hidden' );
+		} else if ( 'info' !== type ) {
+			box.scrollIntoView( { block: 'nearest' } );
 		}
 	}
 
