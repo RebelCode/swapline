@@ -6,6 +6,15 @@
 	margin: 16px 0 8px;
 }
 
+.swapline .swapline-profiles select,
+.swapline .swapline-table-tools select {
+	max-width: 100%;
+}
+
+.swapline #swapline-import-file {
+	width: 100%;
+}
+
 .swapline .swapline-table-tools {
 	display: flex;
 	flex-wrap: wrap;
