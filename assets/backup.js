@@ -418,22 +418,30 @@
 		box.append(
 			el( 'p', {
 				text: sprintf(
-					/* translators: 1: number of tables, 2: number of rows. */
-					__( '%1$s tables and %2$s rows were imported.', 'swapline' ),
-					number( progress.tables.length ),
-					number( counts.rows )
+					/* translators: 1: tables, such as "3 tables", 2: rows, such as "1 row". */
+					__( 'Imported: %1$s and %2$s.', 'swapline' ),
+					/* translators: %s: number of tables. */
+					sprintf( _n( '%s table', '%s tables', progress.tables.length, 'swapline' ), number( progress.tables.length ) ),
+					/* translators: %s: number of rows. */
+					sprintf( _n( '%s row', '%s rows', counts.rows, 'swapline' ), number( counts.rows ) )
 				),
 			} )
 		);
 		if ( counts.changed > 0 || counts.failures > 0 ) {
 			box.append(
 				el( 'p', {
-					text: sprintf(
-						/* translators: 1: number of rows, 2: number of values. */
-						__( 'The search and replace changed %1$s rows. %2$s broken serialized or JSON values were left unchanged.', 'swapline' ),
-						number( counts.changed ),
-						number( counts.failures )
-					),
+					text:
+						sprintf(
+							/* translators: %s: number of rows. */
+							_n( 'The search and replace changed %s row.', 'The search and replace changed %s rows.', counts.changed, 'swapline' ),
+							number( counts.changed )
+						) +
+						' ' +
+						sprintf(
+							/* translators: %s: number of values. */
+							_n( '%s broken serialized or JSON value was left unchanged.', '%s broken serialized or JSON values were left unchanged.', counts.failures, 'swapline' ),
+							number( counts.failures )
+						),
 				} )
 			);
 		}
