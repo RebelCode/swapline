@@ -471,7 +471,14 @@
 							/* translators: 1: profile name, 2: list of tables. */
 							__( 'Loaded "%1$s". These tables no longer exist and were skipped: %2$s', 'swapline' ),
 							name,
-							missing.join( ', ' )
+							missing.length > 10
+								? sprintf(
+										/* translators: 1: list of table names, 2: number of further tables. */
+										_n( '%1$s and %2$s more', '%1$s and %2$s more', missing.length - 10, 'swapline' ),
+										missing.slice( 0, 10 ).join( ', ' ),
+										number( missing.length - 10 )
+								  )
+								: missing.join( ', ' )
 					  )
 					: /* translators: %s: profile name. */ sprintf( __( 'Loaded "%s".', 'swapline' ), name )
 			);
