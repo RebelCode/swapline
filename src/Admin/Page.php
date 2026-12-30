@@ -299,10 +299,11 @@ final class Page {
 			<?php
 			echo esc_html(
 				sprintf(
-					/* translators: 1: number of runs kept, 2: number of changed cells recorded per run. */
-					_n( 'The last %1$d run is kept. Up to %2$s changed cells are recorded per run.', 'The last %1$d runs are kept. Up to %2$s changed cells are recorded per run.', History::size(), 'swapline' ),
+					/* translators: 1: number of runs kept, 2: number of changed cells recorded per run, 3: the same for a dry run. */
+					_n( 'The last %1$d run is kept. Up to %2$s changed cells are recorded per run, and %3$s per dry run.', 'The last %1$d runs are kept. Up to %2$s changed cells are recorded per run, and %3$s per dry run.', History::size(), 'swapline' ),
 					History::size(),
-					number_format_i18n( History::max_recorded_changes() )
+					number_format_i18n( History::max_recorded_changes() ),
+					number_format_i18n( History::max_recorded_changes( true ) )
 				)
 			);
 			?>

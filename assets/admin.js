@@ -190,8 +190,9 @@
 			intro +=
 				' ' +
 				sprintf(
-					/* translators: %s: number of changed cells in the run. */
-					__( 'The run changed %s cells; only the first ones are recorded.', 'swapline' ),
+					run.config.dry_run
+						? /* translators: %s: number of cells the run would change. */ __( 'The run would change %s cells; only the first ones are recorded.', 'swapline' )
+						: /* translators: %s: number of changed cells in the run. */ __( 'The run changed %s cells; only the first ones are recorded.', 'swapline' ),
 					number( run.totals.cells_changed )
 				);
 		}
