@@ -85,6 +85,11 @@
 	height: 16px;
 }
 
+.swapline #swapline-notice p,
+.swapline .swapline-progress-text {
+	overflow-wrap: anywhere;
+}
+
 .swapline .swapline-scroll {
 	position: relative;
 	max-width: 100%;
