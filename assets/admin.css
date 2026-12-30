@@ -237,11 +237,7 @@
 	}
 
 	.swapline .swapline-diff table.diff td {
-		padding: 4px;
-	}
-
-	.swapline .swapline-diff table.diff td:nth-child(odd) {
-		width: 1.4em;
+		padding: 4px 4px 4px 2em;
 	}
 
 	.swapline .swapline-pair {
