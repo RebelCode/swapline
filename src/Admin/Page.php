@@ -336,7 +336,11 @@ final class Page {
 						</td>
 						<td data-label="<?php echo esc_attr__( 'Search', 'swapline' ); ?>"><code><?php echo esc_html( self::excerpt( (string) $run['config']['search'] ) ); ?></code></td>
 						<td data-label="<?php echo esc_attr__( 'Replace', 'swapline' ); ?>">
-							<code><?php echo esc_html( self::excerpt( (string) $run['config']['replace'] ) ); ?></code>
+							<?php if ( '' === (string) $run['config']['replace'] ) : ?>
+								<span class="description"><?php esc_html_e( '(empty)', 'swapline' ); ?></span>
+							<?php else : ?>
+								<code><?php echo esc_html( self::excerpt( (string) $run['config']['replace'] ) ); ?></code>
+							<?php endif; ?>
 							<?php if ( count( (array) ( $run['config']['pairs'] ?? array() ) ) > 1 ) : ?>
 								<br><span class="description">
 									<?php
