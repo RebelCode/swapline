@@ -192,6 +192,13 @@
 	width: max-content;
 }
 
+@media screen and (min-width: 1200px) {
+	.swapline .swapline-backups .swapline-actions,
+	.swapline .swapline-backups .swapline-file {
+		white-space: nowrap;
+	}
+}
+
 .swapline .swapline-inline-form {
 	display: flex;
 	flex-wrap: wrap;
