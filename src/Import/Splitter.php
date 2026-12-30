@@ -28,7 +28,8 @@ final class Splitter {
 	private int $chunk;
 	private string $buffer = '';
 	private int $base;
-	private bool $eof = false;
+	private bool $eof          = false;
+	private bool $unterminated = false;
 
 	/**
 	 * @param resource $handle Readable stream, positioned where reading starts.
@@ -41,6 +42,13 @@ final class Splitter {
 
 	public function offset(): int {
 		return $this->base;
+	}
+
+	/**
+	 * Whether the last statement ran into the end of the file without its semicolon.
+	 */
+	public function unterminated(): bool {
+		return $this->unterminated;
 	}
 
 	public function next(): ?string {
@@ -148,6 +156,8 @@ final class Splitter {
 			$state = self::NORMAL;
 			$pos   = $end + 2;
 		}
+
+		$this->unterminated = true;
 
 		$rest = $this->buffer;
 		$this->consume( strlen( $rest ) );

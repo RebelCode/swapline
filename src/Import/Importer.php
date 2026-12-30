@@ -342,6 +342,7 @@ final class Importer {
 						);
 					}
 					++$job['counts']['rejected'];
+					$job['unreadable'] = ! empty( $job['unreadable'] ) || $statement->unreadable;
 				}
 				return $job;
 			}
@@ -352,6 +353,9 @@ final class Importer {
 		}
 		unset( $job['eof'] );
 
+		if ( ! empty( $job['unreadable'] ) ) {
+			return self::fail( $job, __( 'Nothing was imported: the file can\'t be read as SQL. Check that it is a complete database dump.', 'swapline' ) );
+		}
 		if ( ! empty( $job['counts']['rejected'] ) ) {
 			return self::fail(
 				$job,
@@ -462,7 +466,12 @@ final class Importer {
 				$job['eof'] = true;
 				break;
 			}
-			$job           = $handle( Statement::parse( $raw, $prefix, $foreign ), $job );
+			$statement = Statement::parse( $raw, $prefix, $foreign );
+			if ( Statement::REJECT === $statement->type && ! $statement->unreadable && $splitter->unterminated() ) {
+				$statement->unreadable = true;
+				$statement->reason     = __( 'The file ends partway through this statement.', 'swapline' );
+			}
+			$job           = $handle( $statement, $job );
 			$job['offset'] = $splitter->offset();
 		} while ( microtime( true ) < $deadline );
 

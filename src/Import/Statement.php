@@ -25,6 +25,8 @@ final class Statement {
 
 	private const ENGINES = array( 'innodb', 'myisam', 'aria', 'memory', 'heap' );
 
+	private const VERBS = array( 'ALTER', 'ANALYZE', 'BEGIN', 'BINLOG', 'CACHE', 'CALL', 'CHANGE', 'CHECK', 'CHECKSUM', 'COMMIT', 'CREATE', 'DEALLOCATE', 'DECLARE', 'DELETE', 'DELIMITER', 'DESC', 'DESCRIBE', 'DO', 'DROP', 'END', 'EXECUTE', 'EXPLAIN', 'FLUSH', 'GRANT', 'HANDLER', 'HELP', 'IF', 'INSERT', 'INSTALL', 'KILL', 'LOAD', 'LOCK', 'OPTIMIZE', 'PREPARE', 'PURGE', 'RELEASE', 'RENAME', 'REPAIR', 'REPLACE', 'RESET', 'REVOKE', 'ROLLBACK', 'SAVEPOINT', 'SELECT', 'SET', 'SHOW', 'SHUTDOWN', 'SIGNAL', 'START', 'STOP', 'TABLE', 'TRUNCATE', 'UNINSTALL', 'UNLOCK', 'UPDATE', 'USE', 'VALUES', 'WITH', 'XA' );
+
 	/**
 	 * Session variables an import may change. Other session variables are accepted but not run.
 	 */
@@ -186,6 +188,7 @@ final class Statement {
 	public string $table      = '';
 	public string $reason     = '';
 	public bool $execute      = false;
+	public bool $unreadable   = false;
 	private int $table_at     = 0;
 	private int $table_length = 0;
 
@@ -234,11 +237,16 @@ final class Statement {
 
 		preg_match( '/^[A-Za-z]+/', $sql, $verb );
 		$kind = strtoupper( $verb[0] ?? '' );
+		if ( ! in_array( $kind, self::VERBS, true ) ) {
+			$statement             = self::reject( $sql, __( 'This text is not SQL.', 'swapline' ) );
+			$statement->unreadable = true;
+			return $statement;
+		}
 		if ( in_array( $kind, array( 'CREATE', 'DROP', 'ALTER' ), true ) && preg_match( '/\b(TABLE|TRIGGER|PROCEDURE|FUNCTION|EVENT|VIEW|USER|DATABASE|SCHEMA|INDEX|ROLE|SERVER|TABLESPACE)\b/i', $sql, $object ) ) {
 			$kind .= ' ' . strtoupper( $object[1] );
 		}
 		/* translators: %s: SQL statement kind, such as CREATE TRIGGER. */
-		return self::reject( $sql, '' === $kind ? __( 'These statements are not allowed.', 'swapline' ) : sprintf( __( '%s statements are not allowed.', 'swapline' ), $kind ) );
+		return self::reject( $sql, sprintf( __( '%s statements are not allowed.', 'swapline' ), $kind ) );
 	}
 
 	/**
