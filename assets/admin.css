@@ -155,6 +155,11 @@
 	margin: 2px 4px 2px 0;
 }
 
+.swapline .swapline-history .swapline-actions .button {
+	display: block;
+	width: max-content;
+}
+
 .swapline .swapline-inline-form {
 	display: flex;
 	flex-wrap: wrap;
