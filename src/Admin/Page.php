@@ -315,7 +315,7 @@ final class Page {
 		endif;
 		?>
 		<div class="swapline-scroll">
-		<table class="widefat striped swapline-history">
+		<table class="widefat striped swapline-history swapline-stack">
 			<thead>
 				<tr>
 					<th scope="col"><?php esc_html_e( 'Date', 'swapline' ); ?></th>

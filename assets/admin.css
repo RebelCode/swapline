@@ -106,7 +106,7 @@
 }
 
 .swapline .swapline-report code {
-	white-space: nowrap;
+	overflow-wrap: anywhere;
 }
 
 .swapline #swapline-changes .tablenav-pages {
@@ -190,9 +190,9 @@
 	margin-top: 16px;
 }
 
-.swapline #swapline-results .swapline-report code {
-	white-space: normal;
-	word-break: break-all;
+.swapline #swapline-results code,
+.swapline #swapline-results p {
+	overflow-wrap: anywhere;
 }
 
 #swapline-confirm {
@@ -217,8 +217,7 @@
 		max-height: 300px;
 	}
 
-	.swapline .swapline-tables table,
-	.swapline .swapline-report {
+	.swapline .swapline-tables table {
 		display: table;
 		width: 100%;
 	}
@@ -236,9 +235,7 @@
 	}
 
 	.swapline .swapline-tables td,
-	.swapline .swapline-tables th,
-	.swapline .swapline-report td,
-	.swapline .swapline-report th {
+	.swapline .swapline-tables th {
 		display: table-cell;
 		width: auto;
 		padding: 8px 6px;
@@ -249,11 +246,6 @@
 		padding: 8px 0 8px 8px;
 	}
 
-	.swapline #swapline-results .swapline-report code {
-		white-space: nowrap;
-		word-break: normal;
-	}
-
 	.swapline .swapline-diff table.diff td {
 		padding: 4px 4px 4px 2em;
 	}
@@ -262,7 +254,7 @@
 		margin: 12px 0;
 	}
 
-	.swapline .swapline-history thead {
+	.swapline .swapline-stack thead {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -270,36 +262,40 @@
 		clip-path: inset(50%);
 	}
 
-	.swapline .swapline-history tr,
-	.swapline .swapline-history td {
+	.swapline .swapline-stack tr,
+	.swapline .swapline-stack td {
 		display: block;
 		width: auto;
 	}
 
-	.swapline .swapline-history tr {
+	.swapline .swapline-stack tr {
 		padding: 8px 0;
 		border-block-end: 1px solid #c3c4c7;
 	}
 
-	.swapline .swapline-history td {
+	.swapline .swapline-stack td {
 		padding: 4px 12px;
 	}
 
-	.swapline .swapline-history td[data-label]::before {
+	.swapline .swapline-stack td:empty {
+		display: none;
+	}
+
+	.swapline .swapline-stack td[data-label]::before {
 		content: attr(data-label) ": ";
 		font-weight: 600;
 	}
 
-	.swapline .swapline-history td.num {
+	.swapline .swapline-stack td.num {
 		text-align: start;
 	}
 
-	.swapline .swapline-history code {
+	.swapline .swapline-stack code {
 		white-space: normal;
 		overflow-wrap: anywhere;
 	}
 
-	.swapline .swapline-history .swapline-actions {
+	.swapline .swapline-stack .swapline-actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;

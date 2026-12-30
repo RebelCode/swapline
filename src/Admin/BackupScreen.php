@@ -141,7 +141,7 @@ final class BackupScreen {
 		<?php endif; ?>
 		<p class="description"><?php esc_html_e( 'Backups are stored in a folder with a random name in your uploads directory, with random file names and rules that deny web access. Download them from here.', 'swapline' ); ?></p>
 		<div class="swapline-scroll">
-			<table class="widefat striped swapline-backups">
+			<table class="widefat striped swapline-backups swapline-stack">
 				<thead>
 					<tr>
 						<th scope="col"><?php esc_html_e( 'Created', 'swapline' ); ?></th>

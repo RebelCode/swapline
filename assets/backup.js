@@ -237,9 +237,9 @@
 			list.append(
 				el( 'tr', {}, [
 					el( 'td', {}, [ document.createTextNode( row.created ), el( 'br' ), el( 'code', { className: 'swapline-file', text: row.name } ) ] ),
-					el( 'td', { className: 'num', text: row.size } ),
-					el( 'td', { className: 'num', text: row.tables } ),
-					el( 'td', { text: row.note } ),
+					el( 'td', { className: 'num', text: row.size, 'data-label': __( 'Size', 'swapline' ) } ),
+					el( 'td', { className: 'num', text: row.tables, 'data-label': __( 'Tables', 'swapline' ) } ),
+					el( 'td', row.note ? { text: row.note, 'data-label': __( 'Notes', 'swapline' ) } : {} ),
 					el( 'td', { className: 'swapline-actions' }, actions ),
 				] )
 			);
@@ -392,10 +392,10 @@
 			box.append( el( 'div', { className: 'notice notice-error inline' }, [ el( 'p', { text: progress.error } ), el( 'p', { text: __( 'Your live database was not changed.', 'swapline' ) } ) ] ) );
 			if ( progress.rejected.length ) {
 				box.append( el( 'h2', { text: __( 'Statements that are not allowed', 'swapline' ) } ) );
-				const rows = progress.rejected.map( ( item ) => el( 'tr', {}, [ el( 'td', {}, [ el( 'code', { text: item.statement } ) ] ), el( 'td', { text: item.reason } ) ] ) );
+				const rows = progress.rejected.map( ( item ) => el( 'tr', {}, [ el( 'td', {}, [ el( 'code', { text: item.statement } ) ] ), el( 'td', { text: item.reason, 'data-label': __( 'Reason', 'swapline' ) } ) ] ) );
 				box.append(
 					el( 'div', { className: 'swapline-scroll' }, [
-						el( 'table', { className: 'widefat striped swapline-report' }, [
+						el( 'table', { className: 'widefat striped swapline-report swapline-stack' }, [
 							el( 'thead', {}, [ el( 'tr', {}, [ el( 'th', { scope: 'col', text: __( 'Statement', 'swapline' ) } ), el( 'th', { scope: 'col', text: __( 'Reason', 'swapline' ) } ) ] ) ] ),
 							el( 'tbody', {}, rows ),
 						] ),

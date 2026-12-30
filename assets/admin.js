@@ -134,15 +134,13 @@
 				matched.map( ( [ table, counts ] ) =>
 					el( 'tr', {}, [
 						el( 'td', {}, [ el( 'code', { text: table } ) ] ),
-						el( 'td', { className: 'num', text: number( counts.rows_scanned ) } ),
-						el( 'td', { className: 'num', text: number( counts.rows_matched ) } ),
-						el( 'td', { className: 'num', text: number( counts.cells_matched ) } ),
-						el( 'td', { className: 'num', text: number( counts.replacements ) } ),
-						el( 'td', { className: 'num', text: number( counts.failures ) } ),
+						...[ 'rows_scanned', 'rows_matched', 'cells_matched', 'replacements', 'failures' ].map( ( key, i ) =>
+							el( 'td', { className: 'num', 'data-label': headings[ i + 1 ], text: number( counts[ key ] ) } )
+						),
 					] )
 				)
 			);
-			box.append( el( 'div', { className: 'swapline-scroll' }, [ el( 'table', { className: 'widefat striped swapline-report' }, [ thead, tbody ] ) ] ) );
+			box.append( el( 'div', { className: 'swapline-scroll' }, [ el( 'table', { className: 'widefat striped swapline-report swapline-stack' }, [ thead, tbody ] ) ] ) );
 		}
 		if ( untouched > 0 ) {
 			box.append(
