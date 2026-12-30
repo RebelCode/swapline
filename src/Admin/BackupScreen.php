@@ -277,7 +277,7 @@ final class BackupScreen {
 						<?php $field = $id . '-' . md5( $table['name'] ); ?>
 						<tr data-core="<?php echo $table['core'] ? '1' : '0'; ?>">
 							<th scope="row" class="check-column"><input type="checkbox" name="tables[]" value="<?php echo esc_attr( $table['name'] ); ?>" id="<?php echo esc_attr( $field ); ?>"></th>
-							<td><label for="<?php echo esc_attr( $field ); ?>"><code><?php echo esc_html( $table['name'] ); ?></code></label></td>
+							<td><label for="<?php echo esc_attr( $field ); ?>"><code><?php echo wp_kses( Page::table_name( $table['name'] ), array( 'wbr' => array() ) ); ?></code></label></td>
 							<td class="num"><?php echo esc_html( size_format( $table['size'], 1 ) ? size_format( $table['size'], 1 ) : '0 B' ); ?></td>
 						</tr>
 					<?php endforeach; ?>

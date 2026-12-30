@@ -206,7 +206,7 @@ final class Page {
 											<th scope="row" class="check-column">
 												<input type="checkbox" name="tables[]" value="<?php echo esc_attr( $table['name'] ); ?>" id="swapline-t-<?php echo esc_attr( md5( $table['name'] ) ); ?>">
 											</th>
-											<td><label for="swapline-t-<?php echo esc_attr( md5( $table['name'] ) ); ?>"><code><?php echo esc_html( $table['name'] ); ?></code></label></td>
+											<td><label for="swapline-t-<?php echo esc_attr( md5( $table['name'] ) ); ?>"><code><?php echo wp_kses( self::table_name( $table['name'] ), array( 'wbr' => array() ) ); ?></code></label></td>
 											<?php if ( $multisite ) : ?>
 												<td><?php echo esc_html( $sites[ $table['site'] ] ?? '' ); ?></td>
 											<?php endif; ?>
@@ -405,6 +405,13 @@ final class Page {
 
 	private static function date( int $time ): string {
 		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $time );
+	}
+
+	/**
+	 * Escaped table name that may wrap after each underscore.
+	 */
+	public static function table_name( string $name ): string {
+		return str_replace( '_', '_<wbr>', esc_html( $name ) );
 	}
 
 	private static function excerpt( string $value ): string {

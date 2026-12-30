@@ -60,6 +60,12 @@
 		return Number( value ).toLocaleString();
 	}
 
+	function tableName( name ) {
+		const code = el( 'code' );
+		name.split( /(?<=_)/ ).forEach( ( part ) => code.append( part, el( 'wbr' ) ) );
+		return code;
+	}
+
 	function renderResults( run ) {
 		const box = $( '#swapline-results' );
 		box.replaceChildren();
@@ -133,7 +139,7 @@
 				{},
 				matched.map( ( [ table, counts ] ) =>
 					el( 'tr', {}, [
-						el( 'td', {}, [ el( 'code', { text: table } ) ] ),
+						el( 'td', {}, [ tableName( table ) ] ),
 						...[ 'rows_scanned', 'rows_matched', 'cells_matched', 'replacements', 'failures' ].map( ( key, i ) =>
 							el( 'td', { className: 'num', 'data-label': headings[ i + 1 ], text: number( counts[ key ] ) } )
 						),
@@ -232,7 +238,7 @@
 		box.append( nav );
 
 		result.items.forEach( ( item ) => {
-			const meta = [ el( 'code', { text: item.table } ), document.createTextNode( ' · ' + item.row + ' · ' ), el( 'code', { text: item.column } ) ];
+			const meta = [ tableName( item.table ), document.createTextNode( ' · ' + item.row + ' · ' ), el( 'code', { text: item.column } ) ];
 			const card = el( 'div', { className: 'swapline-change' }, [ el( 'h3', {}, meta ) ] );
 			const details = sprintf(
 				/* translators: %s: number of replacements. */
