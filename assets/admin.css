@@ -114,10 +114,22 @@
 	overflow-wrap: anywhere;
 }
 
+.swapline #swapline-changes .tablenav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	height: auto;
+	margin: 8px 0;
+}
+
 .swapline #swapline-changes .tablenav-pages {
 	display: flex;
 	gap: 6px;
 	align-items: center;
+	float: none;
+	margin: 0;
 }
 
 .swapline .swapline-change {
