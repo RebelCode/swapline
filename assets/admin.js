@@ -208,7 +208,7 @@
 			} );
 		select.addEventListener( 'change', () => loadChanges( runId, 1, select.value ) );
 		nav.append(
-			el( 'div', { className: 'alignleft actions' }, [ el( 'label', { for: 'swapline-changes-table', className: 'screen-reader-text', text: __( 'Filter by table', 'swapline' ) } ), select ] )
+			el( 'div', { className: 'alignleft' }, [ el( 'label', { for: 'swapline-changes-table', className: 'screen-reader-text', text: __( 'Filter by table', 'swapline' ) } ), select ] )
 		);
 
 		const pager = el( 'div', { className: 'tablenav-pages' } );
